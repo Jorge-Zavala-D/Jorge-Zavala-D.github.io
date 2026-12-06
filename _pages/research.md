@@ -88,7 +88,7 @@ nav_order: 1
       <dl class="method-line">
         <div><dt>Design</dt><dd>Fuzzy regression discontinuity</dd></div>
         <div><dt>Setting</dt><dd>Post-conflict Peru</dd></div>
-        <div><dt>Status</dt><dd>Working paper; forthcoming 2026</dd></div>
+        <div><dt>Status</dt><dd>Unpublished research paper</dd></div>
       </dl>
     </div>
   </article>
