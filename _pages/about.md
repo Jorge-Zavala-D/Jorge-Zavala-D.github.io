@@ -2,7 +2,8 @@
 layout: default
 title: home
 permalink: /
-description: Political economist studying conflict, transitional justice, development, and the social legacies of violence.
+seo_title: Jorge E. Zavala | Political Economy & Development
+description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität zu Berlin and a WZB Berlin Social Science Center research fellow studying conflict, transitional justice, and development.
 ---
 
 {% assign cv = site.data.cv.cv %}

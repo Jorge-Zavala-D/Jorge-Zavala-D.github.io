@@ -46,6 +46,11 @@ for (const route of routes) {
     const response = await page.goto(route);
     expect(response.status()).toBe(200);
     if (route === "/") {
+      await expect(page).toHaveTitle("Jorge E. Zavala | Political Economy & Development");
+      await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
+        "content",
+        "Jorge E. Zavala is a doctoral researcher at Humboldt-Universität zu Berlin and a WZB Berlin Social Science Center research fellow studying conflict, transitional justice, and development."
+      );
       await expect(page.getByRole("link", { name: "WZB email (primary)", exact: true })).toHaveAttribute("href", "mailto:jorge.zavala@wzb.eu");
       await expect(page.getByRole("link", { name: "HU student email", exact: true })).toHaveAttribute(
         "href",
