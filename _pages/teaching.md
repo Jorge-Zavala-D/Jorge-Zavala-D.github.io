@@ -22,7 +22,7 @@ nav_order: 4
     <p class="teaching-feature__place">Hertie School · Teaching Assistant · 2026–present</p>
   </div>
   <p>
-    <strong>GRAD-C6-2001: Statistics II: Statistical Modeling and Causal Inference</strong> and
+    <strong>GRAD-C6-2001: Statistics II: Statistical Modeling and Causal Inference</strong> (also Spring 2027) and
     <strong>GRAD-C5: Statistics I: Inference and Regression</strong>. Graduate instruction spanning
     statistical inference, regression, potential outcomes, experiments, matching,
     difference-in-differences, instrumental variables, and regression discontinuity.
