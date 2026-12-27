@@ -30,7 +30,7 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
   .hybrid-home h2 { margin: 0 0 8px; font-size: 1.65rem; line-height: 1.23; }
   .hybrid-home h3 { margin: 0 0 5px; font-size: 1.16rem; line-height: 1.25; }
   .hybrid-home p { margin: 0; }
-  .hybrid-home :is(p:not(.hybrid-label, .work-card__meta), dd) {
+  .hybrid-home :is(p:not(.hybrid-affiliation, .hybrid-label, .hybrid-subtitle, .work-card__meta), dd) {
     text-align: justify;
     -webkit-hyphens: auto;
     hyphens: auto;
