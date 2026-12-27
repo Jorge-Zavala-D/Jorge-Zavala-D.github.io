@@ -11,8 +11,12 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
 <style>
   body > .container[role="main"]:has(> .hybrid-home) {
     max-width: none;
-    margin-top: 0 !important;
     padding-inline: 0;
+  }
+  @layer components {
+    body > .container[role="main"]:has(> .hybrid-home) {
+      margin-top: 0 !important;
+    }
   }
   .hybrid-home {
     max-width: 984px;
@@ -89,10 +93,6 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
     padding-top: 20px;
     border-top: 1px solid var(--jz-rule);
   }
-  .hybrid-papers { list-style: none; padding: 0; margin: 3px 0 12px; }
-  .hybrid-papers li { margin: 0 0 12px; }
-  .hybrid-papers li:last-child { margin-bottom: 0; }
-  .hybrid-papers li strong { display: block; font-weight: 650; line-height: 1.38; }
   .hybrid-home .work-list { border: 0; }
   .hybrid-home .work-card {
     display: block;
@@ -115,10 +115,8 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
     font-size: .82rem;
     line-height: 1.35;
   }
-  .hybrid-papers article > p,
   .hybrid-home .work-card > p:last-child { color: var(--jz-ink-soft); font-size: .96rem; }
   .hybrid-home .hybrid-developing article { margin-top: 10px; }
-  .hybrid-papers li p { color: var(--jz-ink-soft); margin-top: 2px; font-size: .96rem; }
   .hybrid-developing { margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--jz-rule); }
   .hybrid-appointments {
     align-self: start;
@@ -192,7 +190,7 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
     <p class="hybrid-label">Dissertation</p>
     <h2 id="hybrid-dissertation">Breaking Cycles of Violence</h2>
     <p class="hybrid-subtitle">Intergenerational Legacies of Conflict and Violence, and the Determinants of Effective Policy Pathways for Sustainable Peace and Development</p>
-    <p>My dissertation asks how political violence continues to shape everyday life after a conflict ends, and what public policy can do about it. In Peru, I link historical records of wartime violence to survey data on victimization and socialization in households and schools. I use the victimization cutoff that prioritized communities for collective reparations to study migration and relations with the state, and a randomized field pilot in Ayacucho and San Martín to examine what people learn about transitional justice and how they view public institutions. Two developing projects extend that agenda by tracing how local politics shape the delivery of reparations and by building a historical record of social conflict and state responses.</p>
+    <p>My dissertation asks how political violence continues to shape everyday life after a conflict ends, and what public policy can do about it. For the historical chapter, I am linking records of wartime violence in Peru to survey data on victimization and socialization in households and schools. I use the victimization cutoff that prioritized communities for collective reparations to study migration and relations with the state, and a randomized field pilot in Ayacucho and San Martín to examine what people learn about transitional justice and how they view public institutions. Two developing projects extend that agenda by tracing how local politics shape the delivery of reparations and by building a historical record of social conflict and state responses.</p>
     <div class="hybrid-themes" aria-label="Dissertation research themes">
       <article class="hybrid-theme"><h3>Conflict legacies</h3><p>How exposure to wartime violence shapes victimization, coercive norms, and socialization across generations.</p></article>
       <article class="hybrid-theme"><h3>Transitional justice</h3><p>When reparations and information about transitional justice help people feel recognized and change how they view institutions.</p></article>
@@ -203,7 +201,7 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
     <div>
       <section aria-labelledby="hybrid-work">
         <h2 id="hybrid-work">Dissertation papers</h2>
-        <div class="work-list hybrid-papers">
+        <div class="work-list">
           <article class="work-card work-card--featured">
             <p class="work-card__meta">Dissertation chapter · Quasi-experimental</p>
             <h3>Are Collective Reparations Transitional or Transformational?</h3>
