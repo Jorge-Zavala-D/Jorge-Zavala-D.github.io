@@ -31,6 +31,8 @@ end
 group :other_plugins do
     gem 'resolv', '~> 0.3.2' # patched DNS resolver for Ruby 3.3
     gem 'net-imap', '~> 0.5.15' # patched replacement for Ruby's bundled IMAP gem
+  gem 'psych', '= 5.5.4' # patched replacement for Ruby's bundled YAML parser
+  gem 'rdoc', '= 8.2.0' # patched replacement for Ruby's bundled documentation tool
     gem 'observer'       # used by jekyll-scholar
     gem 'ostruct'        # used by jekyll-twitter-plugin
     # gem 'terser'         # used by jekyll-terser
