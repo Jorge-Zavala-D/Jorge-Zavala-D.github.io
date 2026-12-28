@@ -7,7 +7,67 @@ nav: true
 nav_order: 2
 ---
 
-<div class="page-intro">
+<style>
+  @layer components {
+    body:has(.publications-compact) > .container[role="main"] { margin-top: 0 !important; }
+  }
+  body:has(.publications-compact) > .container[role="main"] {
+    max-width: 984px;
+    margin-inline: auto;
+    padding: 38px 28px 32px;
+  }
+  body:has(.publications-compact) .post { padding: 0; font: 1rem/1.54 var(--jz-sans); }
+  body:has(.publications-compact) .post-header { margin-bottom: 14px; padding-bottom: 9px; }
+  body:has(.publications-compact) .post-title { margin-bottom: 0; font-size: clamp(2.45rem,4.3vw,3.4rem); line-height: 1.1; }
+  body:has(.publications-compact) .post-header .post-description { margin: 5px 0 0; font-size: .95rem; line-height: 1.5; }
+  body:has(.publications-compact) .page-intro { margin-bottom: 20px; padding-bottom: 14px; }
+  body:has(.publications-compact) .page-intro .eyebrow { margin-bottom: 4px; font-size: .8rem; }
+  body:has(.publications-compact) .page-intro p.page-intro__lede {
+    max-width: 78ch;
+    font: 1.06rem/1.6 var(--jz-sans);
+  }
+  body:has(.publications-compact) :is(.page-intro__lede, .compact-projects article > p:not([class]), .publications .abstract p) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  body:has(.publications-compact) .research-section { padding: 12px 0 17px; border-top: 0; }
+  body:has(.publications-compact) #work-in-progress-title { margin: 0 0 9px; font-size: 1.65rem; line-height: 1.23; }
+  body:has(.publications-compact) .compact-projects article { padding: 14px 16px; }
+  body:has(.publications-compact) .compact-projects h3 { margin: 0 0 7px; font-size: 1.22rem; line-height: 1.24; }
+  body:has(.publications-compact) .compact-projects p { margin: 0 0 7px; }
+  body:has(.publications-compact) .compact-projects .work-card__subtitle { font-size: .91rem; }
+  body:has(.publications-compact) .compact-projects .project-facts {
+    margin: 9px 0 5px;
+    padding-top: 7px;
+    font-size: .9rem;
+    font-weight: 620;
+  }
+  body:has(.publications-compact) .compact-projects .text-link { font-size: .92rem; }
+  body:has(.publications-compact) #bibsearch { margin-bottom: 0; }
+  body:has(.publications-compact) .publications { margin: 12px 0 0; }
+  body:has(.publications-compact) .publications h2.bibliography {
+    margin: 15px 0 9px;
+    padding: 6px 0;
+    font-size: 1.24rem;
+    line-height: 1.2;
+  }
+  body:has(.publications-compact) .publications li { margin-bottom: 12px; }
+  body:has(.publications-compact) .publications .title { font-size: 1.08rem; line-height: 1.27; }
+  body:has(.publications-compact) .publications .author { font-size: .94rem; }
+  body:has(.publications-compact) .publications .periodical { font-size: .89rem; }
+  body:has(.publications-compact) .publications .periodical + .periodical { font-weight: 620; }
+  body:has(.publications-compact) .publications .abstract.hidden p { font-size: 1rem; line-height: 1.49; }
+  body:has(.publications-compact) .publications .links a.btn { margin-top: 3px; }
+  @media (max-width: 680px) {
+    body:has(.publications-compact) > .container[role="main"] { padding: 24px 20px 22px; }
+    body:has(.publications-compact) .post-title { font-size: clamp(2.12rem,9.4vw,2.65rem); }
+    body:has(.publications-compact) #work-in-progress-title { font-size: 1.46rem; }
+    body:has(.publications-compact) .compact-projects article { padding: 12px 13px; }
+  }
+</style>
+
+<div class="page-intro publications-compact">
   <p class="eyebrow">Writing &amp; evidence</p>
   <p class="page-intro__lede">
     Academic articles, working papers, book chapters, and research reports. Work intended for
