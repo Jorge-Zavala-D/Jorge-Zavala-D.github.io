@@ -7,49 +7,193 @@ nav: true
 nav_order: 1
 ---
 
+<style>
+  @layer components {
+    body > .container[role="main"]:has(.research-compact) { margin-top: 0 !important; }
+  }
+  body > .container[role="main"]:has(.research-compact) {
+    max-width: 984px;
+    padding: 38px 28px 38px;
+    margin-inline: auto;
+  }
+  .post:has(.research-compact) {
+    color: var(--jz-ink);
+    font: 1.06rem/1.6 var(--jz-sans);
+    padding: 0;
+  }
+  .post:has(.research-compact) .post-header { margin: 0 0 13px; padding: 0; }
+  .post:has(.research-compact) .post-header .post-description { display: none; }
+  .post:has(.research-compact) .post-title { margin: 0; font-size: clamp(2.45rem,4.3vw,3.4rem); line-height: 1.1; }
+  .research-compact h2 { margin: 0 0 7px; font-size: 1.65rem; line-height: 1.23; }
+  .research-compact h3 { margin: 0 0 5px; line-height: 1.25; max-width: none; }
+  .research-compact :is(p:not(.eyebrow,.section-kicker,.dissertation-panel__subtitle,.quiet,.work-card__meta,.work-card__subtitle,.byline,.project-facts)) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .research-compact p { margin: 0; }
+  .research-compact .eyebrow,
+  .research-compact .section-kicker {
+    margin: 0 0 4px;
+    color: var(--jz-rust-dark);
+    font-family: var(--jz-sans);
+    font-size: .79rem;
+    font-weight: 670;
+    letter-spacing: .074em;
+    line-height: 1.45;
+  }
+  .research-compact .page-intro { border: 0; margin: 0 0 19px; padding: 0; max-width: 78ch; }
+  .research-compact .page-intro p.page-intro__lede {
+    color: var(--jz-ink);
+    font: inherit;
+    max-width: none;
+    margin-top: 4px;
+  }
+  .research-compact .dissertation-panel {
+    background: var(--jz-paper-deep);
+    border-top: 3px solid var(--jz-moss);
+    color: var(--jz-ink);
+    margin: 0 0 23px;
+    padding: 15px 18px 16px;
+  }
+  .research-compact .dissertation-panel :is(h2,p) { color: var(--jz-ink); }
+  .research-compact .dissertation-panel p.dissertation-panel__subtitle {
+    max-width: none;
+    color: var(--jz-ink-soft);
+    font: .96rem/1.48 var(--jz-sans);
+    margin: -1px 0 8px;
+  }
+  .research-compact .dissertation-panel p.quiet { color: var(--jz-ink-soft); font-size: .9rem; margin-top: 7px; }
+  .research-compact .research-section { margin: 0 0 23px; padding: 0; border: 0; }
+  .research-compact .section-heading { margin: 0 0 8px; }
+  .research-compact .section-heading h2 { margin: 0; }
+  .research-compact .research-paper {
+    --paper-accent: var(--jz-moss);
+    display: grid;
+    grid-template-columns: 31px minmax(0,1fr);
+    gap: 10px;
+    padding: 14px 0 15px;
+    margin: 0;
+  }
+  .research-compact .research-paper:nth-of-type(2) { --paper-accent: var(--jz-rust-dark); }
+  .research-compact .research-paper:nth-of-type(3) { --paper-accent: var(--jz-slate); }
+  .research-compact .research-paper__index {
+    border-left: 3px solid var(--paper-accent);
+    align-self: start;
+    padding-left: 7px;
+    color: var(--paper-accent);
+    font: 650 .91rem/1.39 var(--jz-serif);
+  }
+  .research-compact .research-paper h3 { font-size: clamp(1.25rem,2.2vw,1.7rem); }
+  .research-compact .work-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    color: var(--jz-ink-soft);
+    font: 650 .77rem/1.46 var(--jz-sans);
+    letter-spacing: .035em;
+    margin: 0 0 4px;
+  }
+  .research-compact .work-card__meta span { padding: 0; border: 0; background: none; color: inherit; }
+  .research-compact .work-card__meta span + span::before { content: "·"; margin-right: 6px; }
+  .research-compact :is(.work-card__subtitle,.byline) {
+    color: var(--jz-ink-soft);
+    font: .96rem/1.47 var(--jz-sans);
+    margin-bottom: 5px;
+  }
+  .research-compact .byline { font-weight: 600; }
+  .research-compact .research-paper > div:last-child > p:not(.work-card__subtitle,.byline) { max-width: none; }
+  .research-compact .method-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 17px;
+    margin: 9px 0 0;
+  }
+  .research-compact .method-line div { display: flex; flex-wrap: wrap; gap: 2px 5px; border: 0; padding: 0; }
+  .research-compact .method-line dt,
+  .research-compact .method-line dd { font-size: .84rem; letter-spacing: normal; text-transform: none; margin: 0; }
+  .research-compact .method-line dt::after { content: ":"; }
+  .research-compact .chapter-note { max-width: 78ch; padding: 3px 0 8px; color: var(--jz-ink-soft); }
+  .research-compact .compact-projects { display: block; }
+  .research-compact .compact-projects article {
+    margin: 0;
+    padding: 12px 0 13px;
+    border: 0;
+    border-top: 1px solid var(--jz-rule);
+    background: transparent;
+    scroll-margin-top: 70px;
+  }
+  .research-compact .compact-projects h3 { font: 670 1.08rem/1.35 var(--jz-sans); }
+  .research-compact .compact-projects .project-facts { color: var(--jz-ink-soft); font-size: .87rem; margin-top: 6px; }
+  .research-compact .compact-projects a,
+  .research-compact .research-footer-note a { text-decoration: underline; text-underline-offset: .2em; }
+  .research-compact .research-footer-note {
+    display: block;
+    padding: 13px 0 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--jz-rule);
+  }
+  .research-compact .research-footer-note p + a { display: inline-block; margin-top: 5px; }
+  .research-compact .research-footer-note a { padding: 0; border: 0; background: none; color: var(--jz-rust-dark); font: inherit; }
+  .research-compact section[id] { scroll-margin-top: 76px; }
+  @media (max-width: 680px) {
+    body > .container[role="main"]:has(.research-compact) { padding: 24px 20px 23px; }
+    .post:has(.research-compact) .post-title { font-size: clamp(2.12rem,9.4vw,2.65rem); }
+    .research-compact h2 { font-size: 1.46rem; }
+    .research-compact .dissertation-panel { padding: 12px 13px 13px; margin-bottom: 19px; }
+    .research-compact .research-paper { grid-template-columns: 1fr; gap: 4px; padding-top: 11px; }
+    .research-compact .research-paper__index { padding-left: 6px; }
+    .research-compact .method-line { display: grid; gap: 1px; }
+    .research-compact .research-section { margin-bottom: 19px; }
+  }
+  .research-compact .page-intro p.page-intro__lede + p,
+  .research-compact .dissertation-panel .dissertation-prose + .dissertation-prose { margin-top: 8px; }
+</style>
+<div class="research-compact">
 <div class="page-intro page-intro--research">
   <p class="eyebrow">Political economy · conflict · development</p>
   <p class="page-intro__lede">
-    My research asks how violence and weak institutions shape behavior over time, and whether
-    carefully designed public policy can generate recognition, legitimacy, and more inclusive
-    development.
+    I study how political violence and inequality shape people’s lives, what they expect from public institutions, and whose needs those institutions serve.
+    My doctoral research focuses on Peru, where I study the long-term consequences of armed conflict and how communities experience policies intended to address past harm.
+    Beyond Peru, my collaborative work examines psychosocial recovery in conflict-affected Nigerian communities and how people in Germany weigh security performance and democratic institutions when choosing foreign policing partners.
+  </p>
+  <p class="page-intro__lede">
+    My applied development research asks what helps people use financial and labor-market services, including digital finance for migrant women in Colombia and support for informal workers in Mozambique.
+    Across these projects, I combine field experiments and quasi-experimental designs with surveys, administrative records, and qualitative evidence to study how policies are implemented and whom they reach.
   </p>
 </div>
 
-<section class="dissertation-panel">
+<section class="dissertation-panel" aria-labelledby="dissertation-title">
   <p class="section-kicker">Dissertation</p>
-  <h2>Breaking Cycles of Violence</h2>
+  <h2 id="dissertation-title">Breaking Cycles of Violence</h2>
   <p class="dissertation-panel__subtitle">
     Intergenerational Legacies of Conflict and Violence, and the Determinants of Effective
     Policy Pathways for Sustainable Peace and Development
   </p>
-  <p>
-    The dissertation treats households, communities, and the state as connected sites through
-    which violence is remembered, normalized, contested, or repaired. It brings together one
-    observational paper on intergenerational transmission, one quasi-experimental paper on
-    collective reparations, and one randomized field experiment on transitional-justice
-    information.
+  <p class="dissertation-prose">
+    My dissertation asks how wartime violence continues to shape life in Peru, and when a public response is understood as redress.
+    The first paper examines whether places with greater wartime exposure show different patterns of victimization and tolerance of coercion in households and schools today, without treating those associations as proof of transmission.
+    The second uses the cutoff that prioritized communities for collective reparations to study how the program affected migration and relations with the state.
   </p>
-  <p>
-    Two projects on the political economy of reparations and social-conflict
-    data infrastructure are also core parts of my developing PhD dissertation agenda and
-    potential book chapters.
+  <p class="dissertation-prose">
+    A randomized information pilot in Ayacucho and San Martín examines a different question: whether learning about transitional justice changes what people know and how they view public institutions.
+    Together, the papers distinguish the legacies of violence, the effects of allocating material support, and the role of information in whether people feel recognized.
   </p>
   <p class="quiet">
     Supervisors: Macartan Humphreys, Anselm Hager, and Alexandra Scacco.
   </p>
 </section>
 
-<section class="research-section">
+<section class="research-section" id="dissertation-papers" aria-labelledby="dissertation-papers-title">
   <div class="section-heading">
     <div>
-      <p class="section-kicker">Dissertation papers</p>
-      <h2>Three pathways</h2>
+      <h2 id="dissertation-papers-title">Dissertation papers</h2>
     </div>
   </div>
 
   <article class="research-paper">
-    <div class="research-paper__index">I</div>
+    <div class="research-paper__index" aria-hidden="true">I</div>
     <div>
       <div class="work-card__meta"><span>Conflict legacies</span><span>ENARES 2024</span></div>
       <h3>Historical Conflict Exposure and the Intergenerational Transmission of Violence</h3>
@@ -71,7 +215,7 @@ nav_order: 1
   </article>
 
   <article class="research-paper">
-    <div class="research-paper__index">II</div>
+    <div class="research-paper__index" aria-hidden="true">II</div>
     <div>
       <div class="work-card__meta"><span>Reparations</span><span>Fuzzy RD</span></div>
       <h3>Are Collective Reparations Transitional or Transformational?</h3>
@@ -94,7 +238,7 @@ nav_order: 1
   </article>
 
   <article class="research-paper">
-    <div class="research-paper__index">III</div>
+    <div class="research-paper__index" aria-hidden="true">III</div>
     <div>
       <div class="work-card__meta"><span>Recognition</span><span>Cluster RCT</span></div>
       <h3>Recognition-through-Information?</h3>
@@ -117,14 +261,19 @@ nav_order: 1
   </article>
 </section>
 
-<section class="research-section">
+<section class="research-section" id="potential-book-chapters" aria-labelledby="potential-book-chapters-title">
   <div class="section-heading">
     <div>
       <p class="section-kicker">Developing dissertation agenda</p>
-      <h2>Political economy and data infrastructure</h2>
+      <h2 id="potential-book-chapters-title">Potential book chapters</h2>
     </div>
   </div>
 
+  <p class="chapter-note">
+    Two projects on the political economy of reparations and social-conflict
+    data infrastructure are also core parts of my developing PhD dissertation agenda and
+    potential book chapters.
+  </p>
   <div class="compact-projects">
     <article id="political-economy-reparations">
       <p class="work-card__meta"><span>Political economy</span><span>Collective reparations</span><span>Municipal elections</span></p>
@@ -165,11 +314,11 @@ nav_order: 1
   </div>
 </section>
 
-<section class="research-section">
+<section class="research-section" id="other-projects" aria-labelledby="other-projects-title">
   <div class="section-heading">
     <div>
       <p class="section-kicker">Collaborative work</p>
-      <h2>Other projects</h2>
+      <h2 id="other-projects-title">Other projects</h2>
     </div>
   </div>
 
@@ -240,3 +389,4 @@ nav_order: 1
   </p>
   <a class="button button--ghost" href="mailto:jorge.zavala@wzb.eu">Start a conversation</a>
 </section>
+</div>
