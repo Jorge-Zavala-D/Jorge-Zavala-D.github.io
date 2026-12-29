@@ -7,7 +7,103 @@ nav: true
 nav_order: 3
 ---
 
-<div class="page-intro">
+<style>
+  @layer components {
+    body:has(.policy-compact) > .container[role="main"] { margin-top: 0 !important; }
+  }
+  body:has(.policy-compact) > .container[role="main"] {
+    max-width: 984px;
+    margin-inline: auto;
+    padding: 38px 28px 40px;
+  }
+  body:has(.policy-compact) .post { padding: 0; font: 1.02rem/1.55 var(--jz-sans); }
+  body:has(.policy-compact) .post-header { margin-bottom: 14px; padding-bottom: 9px; }
+  body:has(.policy-compact) .post-title { margin: 0; font-size: clamp(2.45rem,4.3vw,3.4rem); line-height: 1.1; }
+  body:has(.policy-compact) .post-header .post-description { margin: 5px 0 0; font-size: .96rem; line-height: 1.5; }
+  body:has(.policy-compact) .page-intro { margin-bottom: 17px; padding-bottom: 12px; }
+  body:has(.policy-compact) .page-intro .eyebrow { margin-bottom: 3px; font-size: .84rem; }
+  body:has(.policy-compact) .page-intro p.page-intro__lede {
+    max-width: 78ch;
+    margin: 0;
+    font: 1.06rem/1.55 var(--jz-sans);
+  }
+  body:has(.policy-compact) .post :is(.page-intro__lede, .section-aside, .public-feature p:not([class]), .applied-grid p:not([class]), .policy-list p, .writing-grid p) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  body:has(.policy-compact) .post :is(.section-kicker,.public-feature__date) {
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+  body:has(.policy-compact) .post .section-kicker { margin: 0 0 5px; }
+  body:has(.policy-compact) .public-feature {
+    gap: 15px;
+    margin-bottom: 13px;
+    padding: 16px 19px 17px;
+  }
+  body:has(.policy-compact) .public-feature h2 {
+    margin: 0 0 7px;
+    font-size: clamp(1.3rem,2vw,1.65rem);
+    line-height: 1.2;
+  }
+  body:has(.policy-compact) .public-feature p:not([class]) { margin: 0 0 6px; }
+  body:has(.policy-compact) .public-feature .text-link {
+    display: inline-block;
+    margin: 2px 13px 0 0;
+    line-height: 1.5;
+  }
+  body:has(.policy-compact) .policy-section { padding: 23px 0 15px; }
+  body:has(.policy-compact) .policy-section:last-child { padding-bottom: 0; }
+  body:has(.policy-compact) .section-heading { gap: 7px 22px; margin-bottom: 11px; }
+  body:has(.policy-compact) .section-heading h2 { font-size: 1.65rem; line-height: 1.22; }
+  body:has(.policy-compact) .section-aside { font-size: 1rem; line-height: 1.48; max-width: 38ch; }
+  body:has(.policy-compact) .applied-grid { gap: 9px; }
+  body:has(.policy-compact) .applied-grid article { padding: 13px 15px 14px; }
+  body:has(.policy-compact) .applied-grid h3 { margin: 7px 0 4px; font-size: 1.24rem; line-height: 1.24; }
+  body:has(.policy-compact) .applied-grid .work-card__meta { gap: 4px; }
+  body:has(.policy-compact) .applied-grid .work-card__meta span { font-size: .76rem; padding: 3px 6px; }
+  body:has(.policy-compact) .applied-grid .applied-grid__client {
+    margin: 0 0 6px;
+    font-size: .92rem;
+    line-height: 1.4;
+  }
+  body:has(.policy-compact) .applied-grid p:not([class]) { margin: 0; }
+  body:has(.policy-compact) .applied-grid .project-facts {
+    margin: 8px 0 0;
+    padding-top: 6px;
+    font-size: .91rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  body:has(.policy-compact) .policy-list article,
+  body:has(.policy-compact) .appearance-list li { gap: 5px 17px; padding: 9px 0 10px; }
+  body:has(.policy-compact) .policy-list__year,
+  body:has(.policy-compact) .appearance-list time { font-size: 1rem; }
+  body:has(.policy-compact) .policy-list h3,
+  body:has(.policy-compact) .appearance-list h3,
+  body:has(.policy-compact) .writing-grid h3 { margin: 0 0 3px; font-size: 1.15rem; line-height: 1.26; }
+  body:has(.policy-compact) .policy-list p,
+  body:has(.policy-compact) .appearance-list p,
+  body:has(.policy-compact) .writing-grid p { margin: 0; }
+  body:has(.policy-compact) .appearance-list p + p { margin-top: 3px; }
+  body:has(.policy-compact) .appearance-list a { font-size: .94rem; }
+  body:has(.policy-compact) .appearance-list a + a { margin-inline-start: 9px; }
+  body:has(.policy-compact) .writing-grid article { padding: 12px 14px 13px; min-height: 0; }
+  body:has(.policy-compact) .writing-grid time { display: block; margin: 0 0 4px; font-size: .875rem; }
+  body:has(.policy-compact) .appearance-list time { line-height: 1.4; }
+  @media (max-width: 680px) {
+    body:has(.policy-compact) > .container[role="main"] { padding: 25px 20px 24px; }
+    body:has(.policy-compact) .post-title { font-size: clamp(2.12rem,9.4vw,2.65rem); }
+    body:has(.policy-compact) .public-feature { padding: 12px 13px 13px; gap: 6px; }
+    body:has(.policy-compact) .section-heading h2 { font-size: 1.46rem; }
+    body:has(.policy-compact) .section-aside { max-width: none; }
+    body:has(.policy-compact) .policy-section { padding: 18px 0 13px; }
+    body:has(.policy-compact) .applied-grid article, body:has(.policy-compact) .writing-grid article { padding: 12px 13px; }
+  }
+</style>
+
+<div class="page-intro policy-compact">
   <p class="eyebrow">Evidence beyond the journal page</p>
   <p class="page-intro__lede">
     Applied research and public scholarship are part of my research practice. I work with
