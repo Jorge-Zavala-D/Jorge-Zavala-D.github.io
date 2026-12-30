@@ -219,7 +219,7 @@ exclude:
   - node_modules/
   - requirements.txt
   - assets/rendercv/
-  - assets/jupyter/blog.ipynb # The published HTML snapshot is served as a static asset.
+  - "assets/jupyter/*.ipynb" # Exclude source notebooks, not their .ipynb.html snapshots.
   - assets/pdf/*.new
   - .agents/
   - .codex/
