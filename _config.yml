@@ -21,7 +21,7 @@ footer_text: >
   integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 keywords: political economy, development economics, political science, conflict, transitional justice, causal inference, Peru
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: jorge-zavala-favicon.png # favicon image in /assets/img/
 
 url: https://jorge-zavala-d.github.io # the base hostname & protocol for your site
 baseurl: "" # user-site repository is published at the domain root
