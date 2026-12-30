@@ -31,6 +31,10 @@ jobs:
         env:
           JEKYLL_ENV: production
         run: bundle exec jekyll build && npx purgecss -c purgecss.config.js
+      - name: Verify published notebook snapshot
+        run: |
+          cmp assets/jupyter/blog.ipynb.html _site/assets/jupyter/blog.ipynb.html
+          test ! -e _site/assets/jupyter/blog.ipynb
       - name: Identify this exact generated release
         run: node -e "require('node:fs').writeFileSync('_site/site-version.json', JSON.stringify({commit:process.env.GITHUB_SHA}))"
       - run: npx playwright install --with-deps chromium webkit

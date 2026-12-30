@@ -8,3 +8,4 @@
 *.pdf binary
 *.png binary
 *.jpg binary
+assets/jupyter/blog.ipynb.html -text whitespace=-blank-at-eol,-blank-at-eof

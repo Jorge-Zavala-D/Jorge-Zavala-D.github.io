@@ -57,7 +57,7 @@ bundle exec al-folio upgrade apply --safe     # deterministic codemods (font-wei
 bundle exec al-folio upgrade overrides diff <path>    # then `overrides accept <path>` to acknowledge an override
 ```
 
-`bin/setup-python-deps` installs pinned `nbconvert` from `requirements.txt`. The CV PDF is compiled only from the Overleaf master using `scripts/sync-cv.ps1`; RenderCV and automatic citation writers are retired. ImageMagick `convert` is required for responsive images. Publishing goes through the checked GitHub Actions pipeline; `bin/deploy` no longer force-pushes a bypass deployment.
+`bin/setup-python-deps` installs the pinned Python build dependencies from `requirements.txt`. The sample notebook is served as a static HTML snapshot, without a notebook converter in the build. The CV PDF is compiled only from the Overleaf master using `scripts/sync-cv.ps1`; RenderCV and automatic citation writers are retired. ImageMagick `convert` is required for responsive images. Publishing goes through the checked GitHub Actions pipeline; `bin/deploy` no longer force-pushes a bypass deployment.
 
 ## Docker serving model (v1-specific)
 

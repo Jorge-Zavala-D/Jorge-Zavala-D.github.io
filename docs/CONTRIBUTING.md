@@ -131,7 +131,7 @@ These files help Copilot agents understand project conventions, build requiremen
 
 ### Copilot Environment Setup
 
-The shared build action (`.github/actions/setup/action.yml`) installs Ruby 3.3.12, Python 3.13, Node.js, ImageMagick and the pinned notebook converter. Deployment audits Ruby and Python dependencies before publishing.
+The shared build action (`.github/actions/setup/action.yml`) installs Ruby 3.3.12, Python 3.13, Node.js, ImageMagick and the pinned Python dependencies. Deployment audits Ruby and Python dependencies before publishing. The sample notebook HTML is a static snapshot of the previously published file and does not require conversion during the build.
 
 ### Important: Verify Agent Output
 

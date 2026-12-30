@@ -219,6 +219,7 @@ exclude:
   - node_modules/
   - requirements.txt
   - assets/rendercv/
+  - assets/jupyter/blog.ipynb # The published HTML snapshot is served as a static asset.
   - assets/pdf/*.new
   - .agents/
   - .codex/
@@ -266,7 +267,6 @@ plugins:
   - jekyll-feed
   - jekyll-get-json
   - jekyll-imagemagick
-  - jekyll-jupyter-notebook
   - jekyll-link-attributes
   - jekyll-minifier
   - jekyll-paginate-v2
