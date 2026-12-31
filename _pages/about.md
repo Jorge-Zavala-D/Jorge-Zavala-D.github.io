@@ -179,7 +179,7 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
     </figure>
     <nav class="hybrid-links" aria-label="Academic and contact links">
       <a href="{{ '/research/' | relative_url }}">Research</a>
-      <a href="{{ '/cv/' | relative_url }}">CV</a>
+      <a href="{{ '/cv/' | relative_url }}">View CV</a>
       <a href="mailto:{{ cv.email }}">WZB email (primary)</a>
       <a href="mailto:{{ cv.doctoral_email }}">HU student email</a>
       <a href="https://www.wzb.eu/en/persons/jorge-zavala">WZB profile</a>
@@ -223,7 +223,7 @@ description: Jorge E. Zavala is a doctoral researcher at Humboldt-Universität z
             <p>Links historical conflict exposure to survey evidence on violence and coercive norms in households and schools.</p>
           </article>
         </div>
-        <a href="{{ '/research/' | relative_url }}">Read the full research descriptions</a>
+        <a href="{{ '/research/#dissertation-papers' | relative_url }}">Read the full research descriptions</a>
       </section>
 
       <section class="hybrid-developing" id="potential-dissertation-chapters" aria-labelledby="potential-chapters-title">
